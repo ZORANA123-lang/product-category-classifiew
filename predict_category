@@ -1,0 +1,12 @@
+import pickle
+
+with open("final_model.pkl", "rb") as f:
+    vectorizer, model = pickle.load(f)
+    
+while True:
+    title = input("Unesi naziv proizvoda:")
+    if title.lower() == "exit":
+        break
+    X = vectorizer.transform([title])
+    prediction = model.predict(X)[0]
+    print(f"Predviđena kategorija: {prediction}\n")
